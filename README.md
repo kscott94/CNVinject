@@ -182,9 +182,9 @@ Available commands:
 
 | Command | Status | Purpose |
 |---|---:|---|
-| `del` | Implemented | Inject a deletion into a BAM. |
-| `mergepatch` | Implemented | Merge an edited patch BAM back into the original input BAM. |
-| `dup` | Placeholder | Future command for duplication/amplification simulation. |
+| `del` | Inject a deletion/loss into a BAM. |
+| `mergepatch` | Merge an edited patch BAM back into the original input BAM. |
+| `dup` | Inject a duplication/gain into a BAM. |
 
 `--input, -i`
 ```text
