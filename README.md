@@ -25,11 +25,9 @@ What CNVinject preserves:
 > **Current implementation status**
 >
 > - `cnvinject del` --copy-number [0 to <2] is implemented for simulating deletions.
-> - `cnvinject dup` is a placeholder for duplication simulation.
+> - `cnvinject dup` --copy-number [0 to >2] is implemented for simulating duplications.
 > - `cnvinject mergepatch` is implemented for merging an edited patch or alignments back into the original full BAM.
-> - `cnvinject del` (`--copy-number` 0 to <2) is implemented for simulating deletions, including fractional/mosaic deletions.
-> - `cnvinject dup` (`--copy-number` > 2) is implemented for simulating duplications, including fractional/mosaic duplications.
-> - `cnvinject mergepatch` is implemented for merging an edited patch back into the original full BAM.
+
 ---
 
 ## Intended use cases
@@ -43,7 +41,7 @@ CNVinject was originally designed for ultra-low-input, whole-genome-amplified se
 - comparing breakpoint sensitivity across defined genomic intervals;
 - validating pipelines where retaining the original sample noise is important.
 
-Intermediate fastq files with CNV injections can be retained with `--disable-cleanup ` where raw fastq files are neccessary for benchmarking. Alternatively, users can convert the edited BAM back to fastq. It is important to note that the edited fastq reads are designed to maintain sequencing and mapping artifacts present in the original alignments and therefore small variants should be treated as artifacts. 
+Intermediate files can be retained with `--disable-cleanup `. Where fastq files are neccessary, users can convert the edited BAM to fastq. It is important to note that the edited fastq reads are designed to maintain sequencing and mapping artifacts present in the original alignments and therefore small variants should be treated as artifacts. 
 
 CNVinject was developed and tested with **bwa-mem** alignments of ~150 bp Illumina paired-end reads. CNVinject parses alignments via qnames and retaines both singleton and paired reads. CNVinject is compatible with both paired-end and single-end read workflows.
 
