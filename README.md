@@ -43,19 +43,19 @@ CNVinject was originally designed for ultra-low-input, whole-genome-amplified se
 - comparing breakpoint sensitivity across defined genomic intervals;
 - validating pipelines where retaining the original sample noise is important.
 
-Inermediate fastq files (breakpoint reads only) with CNV injections can be retained with `--disable-cleanup ` where raw fastq files are neccessary for benchmarking. Alternatively, users can convert the edited BAM back to fastq. It is important to note that the edited fastq reads are designed to maintain sequencing and mapping artifacts present in the original alignments and therefore small variants should be treated as artifacts. 
+Intermediate fastq files with CNV injections can be retained with `--disable-cleanup ` where raw fastq files are neccessary for benchmarking. Alternatively, users can convert the edited BAM back to fastq. It is important to note that the edited fastq reads are designed to maintain sequencing and mapping artifacts present in the original alignments and therefore small variants should be treated as artifacts. 
 
-CNVinject was developed and tested with bwa-mem alignments of ~150 bp Illumina paired-end reads. CNVinject parses alignments via query of qnames and retaines both singleton and paired reads as a feature. CNVinject is compatible with both paired-end and single-end read workflows.
+CNVinject was developed and tested with **bwa-mem** alignments of ~150 bp Illumina paired-end reads. CNVinject parses alignments via qnames and retaines both singleton and paired reads. CNVinject is compatible with both paired-end and single-end read workflows.
 
 The current implementation of CNVinject excludes secondary and supplementary alignments from modification. Future implementations may incorporate user-control over these alignments. 
 
-CNVinject uses a patch-based workflow for speed and memory optimization:
+CNVinject uses a patch-based workflow:
 
 1. **Extract a local patch** around the target CNV interval.
 2. **Identify reads overlapping the target interval.**
 3. **Edit the patch** to introduce the desired copy number state.
-4. **Synthesize artifical fastq reads** that overlap with breakpoints.
-5. **Align synthetic, breakpoint reads** to reference genome.
+4. **Modify breakpoint reads** to simulate a deletion or duplication.
+5. **Align synthetic, breakpoint reads** to reference genome using BWA.
 6. **Replace original patch reads with edited reads in input BAM**.
 
 To simulate deletions, CNVinject removes read pairs (or singletons) from the target interval and edits reads that overlap breakpoints. Breakpoint reads are edited such that their sequecences match that of the reference genome adjacent to the target interval while preserving insert length and pair orientation. Softclipped sequences, single nucleotide mutations and indels recorded in the CIGAR string in the original unmodified read are perpetuated in the edited reads in order to preserve pre-existing sequencing artifacts as much as possible. Substitutions are introduced as follows: C>T, T>C, A>G, and G>A. This mutation scheme follows a purine>purine and pyrimidnie>pyrimidine mutation rule. **Small variants in reads edited by CNVinject should be treated as artifacts**. 
